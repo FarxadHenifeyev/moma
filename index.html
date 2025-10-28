@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INVENTURA - Museum Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #1a1a1a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 50px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 2px;
+            font-weight: 300;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #c9a961;
+        }
+
+        .profile-btn {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 25px;
+            border-radius: 3px;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><rect fill="%231a1a1a"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .hero h1 {
+            font-size: 120px;
+            font-weight: 700;
+            letter-spacing: 10px;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            text-shadow: 2px 2px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-tagline {
+            font-size: 18px;
+            letter-spacing: 3px;
+            font-weight: 300;
+            margin-bottom: 50px;
+            color: #c9a961;
+        }
+
+        .statue {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            height: 600px;
+            z-index: 5;
+            opacity: 0.9;
+        }
+
+        .statue-placeholder {
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 15px 40px;
+            border: 2px solid #fff;
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            background: transparent;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary:hover {
+            background: #c9a961;
+            border-color: #c9a961;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary::after {
+            content: '→';
+            margin-left: 10px;
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            position: absolute;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 20;
+        }
+
+        .gallery-item {
+            width: 120px;
+            height: 160px;
+            background: #2d2d2d;
+            border: 3px solid #fff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transform: rotate(var(--rotate, 0deg));
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+        }
+
+        .gallery-item:nth-child(1) { --rotate: -8deg; margin-top: 40px; }
+        .gallery-item:nth-child(2) { --rotate: 5deg; margin-top: -20px; }
+        .gallery-item:nth-child(3) { --rotate: -3deg; margin-top: 10px; }
+        .gallery-item:nth-child(4) { --rotate: 7deg; margin-top: -10px; }
+        .gallery-item:nth-child(5) { --rotate: -5deg; margin-top: 30px; }
+        .gallery-item:nth-child(6) { --rotate: 4deg; margin-top: 0px; }
+        .gallery-item:nth-child(7) { --rotate: -6deg; margin-top: 20px; }
+
+        .gallery-item:hover {
+            transform: rotate(0deg) scale(1.1);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+            z-index: 10;
+        }
+
+        .gallery-item-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #3d3d3d, #2d2d2d);
+        }
+
+        /* Social Icons */
+        .social-icons {
+            position: fixed;
+            left: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            border-color: #c9a961;
+            background: rgba(201, 169, 97, 0.1);
+            transform: scale(1.1);
+        }
+
+        /* Art Collection Section */
+        .art-collection {
+            padding: 100px 60px;
+            background: #0f0f0f;
+            position: relative;
+        }
+
+        .collection-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .collection-text h2 {
+            font-size: 60px;
+            font-weight: 300;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+            color: #c9a961;
+        }
+
+        .collection-text p {
+            font-size: 18px;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            padding: 15px 40px;
+            border: 2px solid #c9a961;
+            color: #c9a961;
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            background: transparent;
+            margin-top: 30px;
+        }
+
+        .btn-secondary:hover {
+            background: #c9a961;
+            color: #1a1a1a;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary::after {
+            content: '→';
+            margin-left: 10px;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 80px 60px 120px;
+            background: #0a0a0a;
+            position: relative;
+        }
+
+        .gallery-header {
+            max-width: 1400px;
+            margin: 0 auto 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .gallery-subtitle {
+            font-size: 16px;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .learn-more {
+            color: #4a7cff;
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .learn-more:hover {
+            color: #6b94ff;
+        }
+
+        .gallery-masonry {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            grid-auto-rows: 250px;
+        }
+
+        .gallery-card {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .gallery-card.large {
+            grid-column: span 2;
+            grid-row: span 1;
+        }
+
+        .gallery-card.vertical {
+            grid-column: span 1;
+            grid-row: span 2;
+        }
+
+        .gallery-card.medium {
+            grid-column: span 1;
+            grid-row: span 1;
+        }
+
+        .gallery-card.small {
+            grid-column: span 1;
+            grid-row: span 1;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.3s;
+        }
+
+        .gallery-card:hover .card-image {
+            transform: scale(1.05);
+        }
+
+        /* Artwork placeholders with gradients */
+        .creation-adam {
+            background: linear-gradient(135deg, #8b9dc3 0%, #dfe7e8 50%, #f5deb3 100%);
+        }
+
+        .davinci-sketch {
+            background: linear-gradient(135deg, #8b7355 0%, #c4a57b 100%);
+        }
+
+        .mary {
+            background: linear-gradient(135deg, #1a3a52 0%, #6b8ca8 50%, #c9473a 100%);
+        }
+
+        .spring-swing {
+            background: linear-gradient(135deg, #3a5a40 0%, #588157 30%, #a3b18a 60%, #dad7cd 100%);
+        }
+
+        .pearl-earring {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d4a6b 50%, #f4e8c1 100%);
+        }
+
+        .cupid-psyche {
+            background: linear-gradient(135deg, #9b7d9e 0%, #c8b8db 50%, #e8dff5 100%);
+        }
+
+        /* Sculpture Section */
+        .sculpture-section {
+            padding: 100px 60px;
+            background: #000;
+            position: relative;
+        }
+
+        .sculpture-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .sculpture-header {
+            text-align: left;
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        .sculpture-header h2 {
+            font-size: 55px;
+            font-weight: 300;
+            letter-spacing: 8px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .sculpture-subtitle {
+            font-size: 16px;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .learn-more-link {
+            color: #4a7cff;
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: color 0.3s;
+        }
+
+        .learn-more-link:hover {
+            color: #6b94ff;
+        }
+
+        .sculpture-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .sculpture-left-card,
+        .sculpture-right-card {
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .sculpture-left-card:hover,
+        .sculpture-right-card:hover {
+            border-color: rgba(255, 255, 255, 0.5);
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .sculpture-left-card h3,
+        .sculpture-right-card h3 {
+            font-size: 24px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .sculpture-left-card p,
+        .sculpture-right-card p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.7);
+            letter-spacing: 0.5px;
+        }
+
+        .sculpture-center {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .sculpture-frame {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            aspect-ratio: 3/4;
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            background: #1a1a1a;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        .sculpture-image {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #3d2817 0%, #8b6914 30%, #c9a961 50%, #8b6914 70%, #3d2817 100%);
+            background-size: 200% 200%;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .sculpture-watermark {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 28px;
+            letter-spacing: 10px;
+            color: rgba(255, 255, 255, 0.4);
+            font-weight: 300;
+            z-index: 10;
+        }
+
+        .sculpture-watermark.top {
+            top: 30px;
+        }
+
+        .sculpture-watermark.bottom {
+            bottom: 30px;
+        }
+
+        .sculpture-button-container {
+            text-align: center;
+        }
+
+        .btn-sculpture {
+            display: inline-block;
+            padding: 15px 50px;
+            border: 2px solid #fff;
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 3px;
+            transition: all 0.3s;
+            background: transparent;
+        }
+
+        .btn-sculpture:hover {
+            background: #fff;
+            color: #000;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-sculpture::after {
+            content: '→';
+            margin-left: 15px;
+        }
+
+        /* Featured Artist Section */
+        .featured-artist-section {
+            padding: 100px 60px;
+            background: #000;
+            position: relative;
+        }
+
+        .featured-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .featured-header {
+            margin-bottom: 60px;
+        }
+
+        .featured-header h2 {
+            font-size: 50px;
+            font-weight: 300;
+            letter-spacing: 6px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .featured-subtitle {
+            font-size: 16px;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .artist-name {
+            color: #fff;
+            font-weight: 400;
+        }
+
+        .featured-content {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .artist-portrait {
+            position: relative;
+        }
+
+        .portrait-frame {
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.02);
+            transition: all 0.3s;
+        }
+
+        .portrait-frame:hover {
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .portrait-image {
+            width: 100%;
+            aspect-ratio: 1;
+            background: radial-gradient(circle at 30% 30%, #8b7355 0%, #5a4a3a 50%, #2d2520 100%);
+            border-radius: 50%;
+            margin-bottom: 30px;
+            box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .portrait-info p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 30px;
+            text-align: justify;
+            letter-spacing: 0.5px;
+        }
+
+        .portrait-info h3 {
+            font-size: 20px;
+            font-weight: 400;
+            letter-spacing: 3px;
+            color: #fff;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .sculptures-collage {
+            position: relative;
+        }
+
+        .collage-title {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 120px;
+            font-weight: 700;
+            letter-spacing: 15px;
+            color: rgba(255, 255, 255, 0.15);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .collage-grid {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(4, 120px);
+            gap: 15px;
+        }
+
+        .collage-item {
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            background-size: cover;
+            background-position: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .collage-item:hover {
+            transform: scale(1.05);
+            border-color: rgba(255, 255, 255, 0.8);
+            z-index: 10;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+        }
+
+        .collage-item.main {
+            grid-column: 2 / 4;
+            grid-row: 1 / 5;
+            border-width: 3px;
+        }
+
+        .item-1 {
+            grid-column: 1;
+            grid-row: 1;
+            background: linear-gradient(135deg, #d4d4d4 0%, #8a8a8a 100%);
+        }
+
+        .item-2 {
+            grid-column: 1;
+            grid-row: 2;
+            background: linear-gradient(135deg, #c9c9c9 0%, #7a7a7a 100%);
+        }
+
+        .item-3 {
+            background: linear-gradient(180deg, #e8e8e8 0%, #b8b8b8 50%, #888 100%);
+        }
+
+        .item-4 {
+            grid-column: 4;
+            grid-row: 1;
+            background: linear-gradient(135deg, #f0f0f0 0%, #a0a0a0 100%);
+        }
+
+        .item-5 {
+            grid-column: 4;
+            grid-row: 2;
+            background: linear-gradient(135deg, #ddd 0%, #999 100%);
+        }
+
+        .item-6 {
+            grid-column: 1;
+            grid-row: 3 / 5;
+            background: linear-gradient(135deg, #c0c0c0 0%, #808080 100%);
+        }
+
+        .item-7 {
+            grid-column: 4;
+            grid-row: 3;
+            background: linear-gradient(135deg, #d8d8d8 0%, #909090 100%);
+        }
+
+        .item-8 {
+            grid-column: 4;
+            grid-row: 4;
+            background: linear-gradient(135deg, #b8b8b8 0%, #707070 100%);
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 100px 60px;
+            background: #000;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .testimonials-slider {
+            margin-bottom: 80px;
+            perspective: 1500px;
+        }
+
+        .slider-track {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            min-height: 600px;
+        }
+
+        .testimonial-card {
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .testimonial-card.left,
+        .testimonial-card.right {
+            flex-shrink: 0;
+            width: 350px;
+            transform: rotateY(25deg) scale(0.85);
+            opacity: 0.6;
+        }
+
+        .testimonial-card.right {
+            transform: rotateY(-25deg) scale(0.85);
+        }
+
+        .testimonial-card.left:hover,
+        .testimonial-card.right:hover {
+            transform: rotateY(0deg) scale(0.9);
+            opacity: 0.8;
+        }
+
+        .testimonial-card.center {
+            flex-shrink: 0;
+            width: 450px;
+            transform: rotateY(0deg) scale(1);
+            opacity: 1;
+            z-index: 10;
+        }
+
+        .testimonial-card.left .testimonial-image,
+        .testimonial-card.right .testimonial-image {
+            border: 3px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .testimonial-card.center .testimonial-image {
+            border: 3px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .testimonial-image {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .img-1 {
+            background: linear-gradient(135deg, #8b6914 0%, #c9a961 50%, #6d5311 100%);
+        }
+
+        .img-2 {
+            background: linear-gradient(135deg, #3a5a40 0%, #5a7a50 50%, #2d4a30 100%);
+        }
+
+        .img-3 {
+            background: linear-gradient(135deg, #8b4513 0%, #cd853f 50%, #6b3410 100%);
+        }
+
+        .testimonial-content {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .testimonial-text {
+            font-size: 24px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-stars {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-stars span {
+            color: #c9a961;
+            font-size: 20px;
+        }
+
+        .testimonial-author {
+            font-size: 16px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .testimonial-role {
+            font-size: 14px;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .testimonials-cta {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-question {
+            font-size: 20px;
+            letter-spacing: 2px;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .cta-question .highlight {
+            font-weight: 600;
+            color: #c9a961;
+        }
+
+        .cta-text {
+            font-size: 16px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 35px;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-submit-review {
+            padding: 15px 45px;
+            border: 2px solid #fff;
+            background: transparent;
+            color: #fff;
+            font-size: 14px;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Georgia', serif;
+        }
+
+        .btn-submit-review:hover {
+            background: #fff;
+            color: #000;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Watermark */
+        .watermark {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 24px;
+            letter-spacing: 8px;
+            opacity: 0.3;
+            font-weight: 300;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1, .hero-tagline, .btn-primary {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-tagline {
+            animation-delay: 0.2s;
+        }
+
+        .btn-primary {
+            animation-delay: 0.4s;
+        }
+
+        .gallery-item {
+            animation: fadeInUp 1s ease-out;
+            animation-delay: calc(0.6s + var(--delay, 0s));
+        }
+
+        .gallery-item:nth-child(1) { --delay: 0s; }
+        .gallery-item:nth-child(2) { --delay: 0.1s; }
+        .gallery-item:nth-child(3) { --delay: 0.2s; }
+        .gallery-item:nth-child(4) { --delay: 0.3s; }
+        .gallery-item:nth-child(5) { --delay: 0.4s; }
+        .gallery-item:nth-child(6) { --delay: 0.5s; }
+        .gallery-item:nth-child(7) { --delay: 0.6s; }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 80px;
+            }
+            .gallery-grid {
+                gap: 15px;
+            }
+            .gallery-item {
+                width: 100px;
+                height: 130px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 20px 30px;
+            }
+            .nav-links {
+                gap: 20px;
+                font-size: 12px;
+            }
+            .hero h1 {
+                font-size: 50px;
+                letter-spacing: 5px;
+            }
+            .hero-tagline {
+                font-size: 14px;
+            }
+            .gallery-grid {
+                gap: 10px;
+                bottom: 50px;
+            }
+            .gallery-item {
+                width: 70px;
+                height: 90px;
+                border-width: 2px;
+            }
+            .social-icons {
+                left: 20px;
+            }
+            .collection-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .collection-text h2 {
+                font-size: 40px;
+            }
+            .gallery-masonry {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                grid-auto-rows: 200px;
+            }
+            .gallery-card.large,
+            .gallery-card.vertical,
+            .gallery-card.medium,
+            .gallery-card.small {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+            .gallery-section {
+                padding: 60px 30px;
+            }
+            .sculpture-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .sculpture-header h2 {
+                font-size: 35px;
+            }
+            .learn-more-link {
+                position: static;
+                display: block;
+                margin-top: 10px;
+            }
+            .sculpture-section {
+                padding: 60px 30px;
+            }
+            .featured-artist-section {
+                padding: 60px 30px;
+            }
+            .featured-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .featured-header h2 {
+                font-size: 32px;
+            }
+            .collage-title {
+                font-size: 60px;
+                letter-spacing: 8px;
+            }
+            .collage-grid {
+                grid-template-rows: repeat(4, 100px);
+                gap: 10px;
+            }
+            .testimonials-section {
+                padding: 60px 30px;
+            }
+            .slider-track {
+                flex-direction: column;
+                gap: 30px;
+                min-height: auto;
+            }
+            .testimonial-card.left,
+            .testimonial-card.right,
+            .testimonial-card.center {
+                width: 100%;
+                max-width: 350px;
+                transform: none !important;
+                opacity: 1 !important;
+            }
+            .testimonial-card.left,
+            .testimonial-card.right {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#gallery">GALLERY</a></li>
+                <li><a href="#exhibits">EXHIBITS</a></li>
+                <li><a href="#timeline">TIMELINE</a></li>
+                <li><a href="#about">ABOUT</a></li>
+                <li><a href="#contact">CONTACT</a></li>
+                <li><a href="#profile" class="profile-btn">PROFILE</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Social Icons -->
+    <div class="social-icons">
+        <a href="#" class="social-icon">f</a>
+        <a href="#" class="social-icon">@</a>
+        <a href="#" class="social-icon">t</a>
+        <a href="#" class="social-icon">p</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="statue">
+            <div class="statue-placeholder"></div>
+        </div>
+        <div class="hero-content">
+            <h1>WELCOME<br>INVENTURA</h1>
+            <p class="hero-tagline">Where Lost Creations Find a New Life.</p>
+            <a href="#tickets" class="btn-primary">BUY TICKETS</a>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <div class="gallery-item-placeholder"></div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-item-placeholder"></div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-item-placeholder"></div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-item-placeholder"></div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-item-placeholder"></div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-item-placeholder"></div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-item-placeholder"></div>
+            </div>
+        </div>
+
+        <div class="watermark">INVENTURA</div>
+    </section>
+
+    <!-- Art Collection Section -->
+    <section class="art-collection">
+        <div class="collection-content">
+            <div class="collection-text">
+                <h2>THE ART COLLECTION</h2>
+                <p>Where Forgotten Art Finds New Light</p>
+                <a href="#gallery" class="btn-secondary">VISIT GALLERY</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sculpture Collection Section -->
+    <section class="sculpture-section">
+        <div class="sculpture-container">
+            <div class="sculpture-header">
+                <h2>THE SCULPTURE COLLECTION</h2>
+                <p class="sculpture-subtitle">Where Forgotten Art Finds New Light</p>
+                <a href="#more" class="learn-more-link">Learn more</a>
+            </div>
+
+            <div class="sculpture-content">
+                <div class="sculpture-left-card">
+                    <h3>A Legacy in Stone</h3>
+                    <p>This collection revives sculptures lost to time — relics of civilizations, artists, and ideals etched in marble and bronze.</p>
+                </div>
+
+                <div class="sculpture-center">
+                    <div class="sculpture-frame">
+                        <div class="sculpture-image"></div>
+                        <div class="sculpture-watermark top">INVENTURA</div>
+                        <div class="sculpture-watermark bottom">INVENTURA</div>
+                    </div>
+                </div>
+
+                <div class="sculpture-right-card">
+                    <h3>Crafted to Endure</h3>
+                    <p>From chisel to polish, every curve captures the discipline of master sculptors and the timelessness of their medium.</p>
+                </div>
+            </div>
+
+            <div class="sculpture-button-container">
+                <a href="#gallery" class="btn-sculpture">VISIT GALLERY</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Artist Section -->
+    <section class="featured-artist-section">
+        <div class="featured-container">
+            <div class="featured-header">
+                <h2>FEATURED ARTIST OF THE MONTH</h2>
+                <p class="featured-subtitle">Rediscovered Talent: <span class="artist-name">Antonio Corradini</span></p>
+            </div>
+
+            <div class="featured-content">
+                <div class="artist-portrait">
+                    <div class="portrait-frame">
+                        <div class="portrait-image"></div>
+                        <div class="portrait-info">
+                            <p>Known for his hauntingly realistic veiled sculptures, Corradini captured the delicate tension between concealment and truth. His most iconic piece, "Veiled Truth", remains a testament to the illusion of transparency in stone.</p>
+                            <h3>MASTER OF VEILED MARBLE</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sculptures-collage">
+                    <div class="collage-title">MODESTY</div>
+                    <div class="collage-grid">
+                        <div class="collage-item item-1"></div>
+                        <div class="collage-item item-2"></div>
+                        <div class="collage-item item-3 main"></div>
+                        <div class="collage-item item-4"></div>
+                        <div class="collage-item item-5"></div>
+                        <div class="collage-item item-6"></div>
+                        <div class="collage-item item-7"></div>
+                        <div class="collage-item item-8"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="testimonials-container">
+            <div class="testimonials-slider">
+                <div class="slider-track">
+                    <div class="testimonial-card left">
+                        <div class="testimonial-image img-1"></div>
+                    </div>
+                    
+                    <div class="testimonial-card center active">
+                        <div class="testimonial-image img-2"></div>
+                        <div class="testimonial-content">
+                            <p class="testimonial-text">Absolutely Breathtaking</p>
+                            <div class="testimonial-stars">
+                                <span>★</span>
+                                <span>★</span>
+                                <span>★</span>
+                                <span>★</span>
+                                <span>★</span>
+                            </div>
+                            <p class="testimonial-author">Clara M.</p>
+                            <p class="testimonial-role">Art History Student</p>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card right">
+                        <div class="testimonial-image img-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonials-cta">
+                <p class="cta-question">Did you visit <span class="highlight">INVENTURA</span>?</p>
+                <p class="cta-text">Share your experience with us — your impressions help bring our story to life.</p>
+                <button class="btn-submit-review">SUBMIT A REVIEW</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="gallery-header">
+            <p class="gallery-subtitle">Where Forgotten Art Finds New Light</p>
+            <a href="#more" class="learn-more">Learn more</a>
+        </div>
+        
+        <div class="gallery-masonry">
+            <div class="gallery-card large">
+                <div class="card-image creation-adam"></div>
+            </div>
+            <div class="gallery-card medium">
+                <div class="card-image davinci-sketch"></div>
+            </div>
+            <div class="gallery-card medium">
+                <div class="card-image mary"></div>
+            </div>
+            <div class="gallery-card large vertical">
+                <div class="card-image spring-swing"></div>
+            </div>
+            <div class="gallery-card small">
+                <div class="card-image pearl-earring"></div>
+            </div>
+            <div class="gallery-card small">
+                <div class="card-image cupid-psyche"></div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Parallax effect for statue
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const statue = document.querySelector('.statue');
+            if (statue) {
+                statue.style.transform = `translate(-50%, calc(-50% + ${scrolled * 0.3}px))`;
+                statue.style.opacity = 1 - (scrolled / 800);
+            }
+        });
+
+        // Gallery items hover effect
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        galleryItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                galleryItems.forEach(other => {
+                    if (other !== item) {
+                        other.style.opacity = '0.5';
+                    }
+                });
+            });
+            item.addEventListener('mouseleave', () => {
+                galleryItems.forEach(other => {
+                    other.style.opacity = '1';
+                });
+            });
+        });
+
+        // Testimonials slider functionality
+        const testimonialCards = document.querySelectorAll('.testimonial-card');
+        let currentIndex = 1; // Start with center card
+
+        function rotateSlider(direction) {
+            testimonialCards.forEach(card => {
+                card.classList.remove('left', 'center', 'right', 'active');
+            });
+
+            if (direction === 'next') {
+                currentIndex = (currentIndex + 1) % testimonialCards.length;
+            } else if (direction === 'prev') {
+                currentIndex = (currentIndex - 1 + testimonialCards.length) % testimonialCards.length;
+            }
+
+            const leftIndex = (currentIndex - 1 + testimonialCards.length) % testimonialCards.length;
+            const rightIndex = (currentIndex + 1) % testimonialCards.length;
+
+            testimonialCards[leftIndex].classList.add('left');
+            testimonialCards[currentIndex].classList.add('center', 'active');
+            testimonialCards[rightIndex].classList.add('right');
+        }
+
+        // Click handlers for cards
+        testimonialCards.forEach((card, index) => {
+            card.addEventListener('click', () => {
+                if (card.classList.contains('left')) {
+                    rotateSlider('prev');
+                } else if (card.classList.contains('right')) {
+                    rotateSlider('next');
+                }
+            });
+        });
+
+        // Auto-rotate slider every 5 seconds
+        setInterval(() => {
+            rotateSlider('next');
+        }, 5000);
+    </script>
+</body>
+</html>
